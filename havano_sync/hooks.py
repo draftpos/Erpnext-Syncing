@@ -1,3 +1,5 @@
+import utils.transport
+import utils.session
 app_name = "havano_sync"
 app_title = "Havano Sync"
 app_publisher = "nasirucode"
@@ -186,6 +188,9 @@ scheduler_events = {
 		],
 		"*/2 * * * *": [
 			"havano_sync.havano_sync.tasks.sync.fetch_items_and_item_prices_cron_job"
+		],
+		"0 */4 * * *": [
+			"havano_sync.havano_sync.tasks.sync.clear_havano_sync_log_cron_job"
 		]
 	}
 }
